@@ -39,21 +39,21 @@ export async function GET(request: Request) {
     // Calculate summary statistics
     const totalCount = metrics.length;
     const avgExecTime = totalCount > 0
-      ? metrics.reduce((sum, m) => sum + m.execution_time_ms, 0) / totalCount
+      ? metrics.reduce((sum, m) => sum + Number(m.execution_time_ms), 0) / totalCount
       : 0;
     const maxExecTime = totalCount > 0
-      ? Math.max(...metrics.map(m => m.execution_time_ms))
+      ? Math.max(...metrics.map(m => Number(m.execution_time_ms)))
       : 0;
     const failureRate = totalCount > 0
       ? (metrics.filter(m => m.status === 'failed' || m.status === 'timeout').length / totalCount) * 100
       : 0;
 
     const avgMemory = totalCount > 0
-      ? metrics.reduce((sum, m) => sum + m.memory_mb, 0) / totalCount
+      ? metrics.reduce((sum, m) => sum + Number(m.memory_mb), 0) / totalCount
       : 0;
 
     const avgRowsScanned = totalCount > 0
-      ? metrics.reduce((sum, m) => sum + m.rows_scanned, 0) / totalCount
+      ? metrics.reduce((sum, m) => sum + Number(m.rows_scanned), 0) / totalCount
       : 0;
 
     return NextResponse.json({

@@ -247,12 +247,12 @@ export function Dashboard() {
                             {anomaly.anomaly_type.replace('_', ' ')}
                           </Badge>
                           <div className="text-sm">
-                            <span className="font-medium">Detected: {anomaly.detected_value.toFixed(2)}</span>
+                            <span className="font-medium">Detected: {Number(anomaly.detected_value).toFixed(2)}</span>
                             <span className="text-muted-foreground mx-2">vs</span>
-                            <span>Expected: {anomaly.expected_value.toFixed(2)}</span>
+                            <span>Expected: {Number(anomaly.expected_value).toFixed(2)}</span>
                           </div>
                         </div>
-                        <Badge variant="destructive">{anomaly.deviation_percentage.toFixed(1)}% deviation</Badge>
+                        <Badge variant="destructive">{Number(anomaly.deviation_percentage).toFixed(1)}% deviation</Badge>
                       </div>
                     ))}
                   </div>
@@ -308,14 +308,14 @@ export function Dashboard() {
                             )}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            {metric.rows_scanned.toLocaleString()} rows scanned •{' '}
-                            {metric.memory_mb.toFixed(1)}MB memory
+                            {Number(metric.rows_scanned).toLocaleString()} rows scanned •{' '}
+                            {Number(metric.memory_mb).toFixed(1)}MB memory
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right">
-                          <div className="text-sm font-mono font-bold">{metric.execution_time_ms.toFixed(2)}ms</div>
+                          <div className="text-sm font-mono font-bold">{Number(metric.execution_time_ms).toFixed(2)}ms</div>
                           <div className="text-xs text-muted-foreground">
                             {new Date(metric.timestamp).toLocaleTimeString()}
                           </div>
