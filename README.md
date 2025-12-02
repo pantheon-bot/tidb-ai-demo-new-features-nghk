@@ -1,41 +1,310 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TiDB Performance Observatory
 
-## Getting Started
+An **AI-powered real-time database performance monitoring and anomaly detection system** built on TiDB Cloud Serverless, showcasing TiDB's AI-native capabilities for handling analytical workloads at scale.
 
-First, run the development server:
+![TiDB + AI Demo](https://img.shields.io/badge/TiDB-AI%20Demo-FF6B00?style=for-the-badge)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🎯 What Makes This Demo Different
+
+This is **NOT** a traditional RAG or chatbot application. Instead, it's an **interactive performance observatory** that demonstrates:
+
+- **Real-time Analytics**: Live query metrics stored and analyzed in TiDB
+- **AI-Powered Insights**: Automatic anomaly detection and performance recommendations using OpenAI
+- **Hybrid Operations**: Combining time-series data analysis with AI semantic understanding
+- **Multi-dimensional Analysis**: Rich filtering, grouping, and statistical analysis
+- **Zero ETL**: Direct integration between operational data and AI analysis
+
+## 🌟 Key Features
+
+### 1. Real-Time Query Metrics Tracking
+- Captures execution time, memory usage, CPU time, rows scanned
+- Tracks query types (SELECT, INSERT, UPDATE, DELETE, JOIN)
+- Multi-database and multi-tenant support
+- Status monitoring (success, failed, timeout)
+
+### 2. AI-Powered Anomaly Detection
+- **Statistical Analysis**: Detects latency spikes using standard deviation analysis
+- **Pattern Recognition**: Identifies unusual memory consumption patterns
+- **Threshold Monitoring**: Flags slow queries automatically
+- **Real-time Alerts**: Visual indicators for active anomalies
+
+### 3. Intelligent Performance Insights
+- **AI-Generated Recommendations**: GPT-4o Mini analyzes metrics and suggests optimizations
+- **Severity Classification**: Automatically categorizes issues (low, medium, high, critical)
+- **Actionable Advice**: Specific recommendations for query optimization
+- **Trend Analysis**: Identifies patterns in query performance over time
+
+### 4. Interactive Dashboard
+- **Live Metrics**: Auto-refreshing dashboard (30-second intervals)
+- **Visual Analytics**: Metric cards showing key performance indicators
+- **Anomaly Highlighting**: Color-coded alerts for performance issues
+- **Query Inspector**: Detailed view of recent query activity
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Next.js 16 Frontend                       │
+│  ┌────────────┐  ┌────────────┐  ┌─────────────────────┐   │
+│  │  Dashboard │  │  Metrics   │  │  Insight Cards      │   │
+│  │  Component │  │  Cards     │  │  (AI-Generated)     │   │
+│  └────────────┘  └────────────┘  └─────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    API Routes (Server)                       │
+│  ┌────────────┐  ┌────────────┐  ┌─────────────────────┐   │
+│  │  /api/seed │  │ /api/metrics│  │  /api/insights      │   │
+│  │  (Data Gen)│  │ (Retrieval) │  │  (AI Analysis)      │   │
+│  └────────────┘  └────────────┘  └─────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+                            │
+        ┌───────────────────┴───────────────────┐
+        ▼                                       ▼
+┌────────────────────┐              ┌──────────────────────┐
+│   TiDB Cloud       │              │  OpenAI GPT-4o Mini  │
+│   Serverless       │              │  (AI Analysis)       │
+│                    │              │                      │
+│  • query_metrics   │              │  • Anomaly Detection │
+│  • anomalies       │              │  • Insight Generation│
+│  • perf_insights   │              │  • Recommendations   │
+└────────────────────┘              └──────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Database**: TiDB Cloud Serverless (MySQL-compatible)
+- **Query Builder**: Kysely (Type-safe SQL)
+- **Framework**: Next.js 16 (App Router)
+- **Runtime**: React 19 + Server Components
+- **Styling**: Tailwind CSS + shadcn/ui
+- **AI**: OpenAI GPT-4o Mini
+- **Language**: TypeScript 5
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Installation
 
-## Database Configuration
+### Prerequisites
 
-This template uses TiDB Cloud Serverless with the following stack:
-- **mysql2** - MySQL client for Node.js with connection pooling
-- **Kysely** - Type-safe SQL query builder with full TypeScript support
-- **MysqlDialect** - Kysely's MySQL dialect for query generation
+- Node.js 18+
+- TiDB Cloud Serverless cluster ([Get started free](https://tidbcloud.com))
+- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
 
-The database connection requires TLS 1.2+ for secure communication with TiDB Cloud. See `src/lib/db/db.ts` for the connection configuration.
+### Setup
 
-## Learn More
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-To learn more about this template, take a look at the following resources:
+2. **Configure environment variables**:
+   Create `.env.local` in the project root:
+   ```bash
+   DATABASE_URL=mysql://[user]:[password]@[host]/[database]
+   OPENAI_API_KEY=sk-...
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [TiDB Cloud Starter Documents](https://docs.pingcap.com/tidbcloud/) - learn about TiDB Cloud.
-  - [Vector search in TiDB](https://pingcap.github.io/ai/guides/vector-search/#__tabbed_1_2)
-- [Kysely](https://kysely.dev/) - the type-safe SQL query builder for TypeScript
-- [mysql2](https://github.com/sidorares/node-mysql2) - MySQL client for Node.js
-- [shadcn/ui](https://ui.shadcn.com/) - a popular UI library for React.
+3. **Run database migrations**:
+   ```bash
+   npm run migrate
+   ```
+
+4. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the demo**:
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 🎮 Usage
+
+### First-Time Setup
+
+1. **Generate Sample Data**: Click the "Generate Sample Data" button on the homepage
+   - Creates 200 realistic query metrics
+   - Distributes data across last 24 hours
+   - Includes varied query types, execution times, and occasional anomalies
+
+2. **Analyze with AI**: Click "Analyze with AI" to generate insights
+   - Detects anomalies using statistical analysis
+   - Calls OpenAI to generate performance recommendations
+   - Creates insight cards with actionable advice
+
+3. **Explore the Dashboard**:
+   - View summary metrics (total queries, avg execution time, failure rate)
+   - Check active anomalies with deviation percentages
+   - Review AI-generated insights with severity levels
+   - Inspect recent query activity with detailed metrics
+
+### Auto-Refresh
+
+The dashboard automatically refreshes every 30 seconds to show the latest metrics and insights.
+
+## 📊 Database Schema
+
+### `query_metrics`
+Stores individual query execution metrics:
+```sql
+- id: Auto-incrementing primary key
+- query_id: Unique identifier for each query
+- query_type: SELECT, INSERT, UPDATE, DELETE, JOIN
+- execution_time_ms: Query execution duration
+- rows_scanned: Number of rows examined
+- rows_returned: Number of rows returned
+- cpu_time_ms: CPU time consumed
+- memory_mb: Memory usage
+- timestamp: When the query executed
+- database_name: Target database
+- table_name: Target table (nullable)
+- user_id: User who executed the query
+- status: success, failed, or timeout
+- error_message: Error details (if failed)
+```
+
+### `anomalies`
+Tracks detected performance anomalies:
+```sql
+- id: Auto-incrementing primary key
+- metric_id: Reference to query_metrics
+- anomaly_type: latency_spike, high_memory, slow_query, etc.
+- detected_value: Actual measured value
+- expected_value: Expected baseline value
+- deviation_percentage: Percentage deviation from baseline
+- detected_at: When anomaly was detected
+- resolved_at: When anomaly was resolved (nullable)
+```
+
+### `performance_insights`
+Stores AI-generated insights and recommendations:
+```sql
+- id: Auto-incrementing primary key
+- insight_type: optimization, anomaly, trend, recommendation
+- title: Brief summary of the insight
+- description: Detailed explanation
+- severity: low, medium, high, critical
+- affected_queries: JSON array of query IDs
+- recommendation: Specific action to take (nullable)
+- generated_at: When insight was created
+- is_acknowledged: Whether insight has been reviewed
+```
+
+## 🔍 How It Works
+
+### Anomaly Detection Algorithm
+
+1. **Baseline Calculation**: For each query type, calculates mean and standard deviation of execution times from historical data
+2. **Statistical Analysis**: Compares new queries against baseline using 3-sigma rule
+3. **Multi-Factor Detection**:
+   - **Latency Spike**: >3 standard deviations AND >150% of average
+   - **High Memory**: >2x average memory AND >100MB absolute
+   - **Slow Query**: Exceeds 1000ms threshold
+4. **Automatic Logging**: Detected anomalies are stored in the `anomalies` table
+
+### AI Insight Generation
+
+1. **Data Aggregation**: Collects metrics from last 24 hours
+2. **Statistical Summary**: Calculates averages, totals, failure rates
+3. **Prompt Engineering**: Sends structured summary to GPT-4o Mini
+4. **Validation**: Ensures AI responses match database schema
+5. **Fallback Logic**: Uses rule-based insights if AI fails
+6. **Persistence**: Stores insights in database for historical tracking
+
+## 🎨 UI Components
+
+- **MetricCard**: Displays KPIs with trend indicators
+- **InsightCard**: Shows AI-generated insights with severity badges
+- **Anomaly Alerts**: Highlighted cards for active performance issues
+- **Query Inspector**: Table view of recent query execution details
+
+All components use shadcn/ui (New York style) with Tailwind CSS for styling.
+
+## 🔧 API Endpoints
+
+### `POST /api/seed`
+Generate sample query metrics:
+```json
+{
+  "count": 200  // Number of metrics to generate
+}
+```
+
+### `GET /api/metrics`
+Retrieve query metrics with filters:
+```
+?timeRange=24h    // 1h, 6h, 12h, 24h, 7d
+?queryType=SELECT // Filter by query type
+?status=failed    // Filter by status
+```
+
+### `POST /api/insights`
+Generate AI insights and detect anomalies:
+```json
+{
+  "success": true,
+  "anomaliesDetected": 5,
+  "insightsGenerated": 3,
+  "insights": [...]
+}
+```
+
+### `GET /api/insights`
+Retrieve stored insights and active anomalies.
+
+## 🌐 Deployment
+
+### Vercel Deployment
+
+1. Push to GitHub
+2. Import to Vercel
+3. Add environment variables:
+   - `DATABASE_URL`
+   - `OPENAI_API_KEY`
+4. Deploy!
+
+The app will automatically run migrations on first deployment.
+
+## 🔐 Security Notes
+
+- Never commit `.env.local` to version control
+- Use TiDB Cloud's connection with TLS 1.2+
+- Store OpenAI API keys securely
+- Implement rate limiting for production use
+- Consider adding authentication for sensitive metrics
+
+## 📈 Performance Characteristics
+
+- **Query Response Time**: <100ms for metric retrieval (with indexes)
+- **AI Analysis Time**: 3-15 seconds depending on data volume
+- **Dashboard Refresh**: 30-second intervals (configurable)
+- **Data Retention**: Unlimited (implement archival as needed)
+- **Concurrent Users**: Scales with TiDB Cloud tier
+
+## 🤝 Contributing
+
+This is a demo project showcasing TiDB + AI capabilities. Feel free to:
+
+- Add more anomaly detection algorithms
+- Implement additional visualizations (charts, graphs)
+- Extend AI prompts for better insights
+- Add real-time streaming with Server-Sent Events
+- Integrate with actual database query logs
+
+## 📝 License
+
+MIT
+
+## 🙏 Acknowledgments
+
+Built with:
+- [TiDB Cloud](https://tidbcloud.com) - Distributed SQL database
+- [Next.js](https://nextjs.org) - React framework
+- [OpenAI](https://openai.com) - AI analysis
+- [shadcn/ui](https://ui.shadcn.com) - UI components
+- [Tailwind CSS](https://tailwindcss.com) - Styling
+
+---
+
+**Note**: This demo uses synthetic data for demonstration purposes. In production, you would integrate with real database query logs or application performance monitoring (APM) tools.
