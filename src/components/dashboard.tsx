@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { MetricCard } from '@/components/metric-card';
 import { InsightCard } from '@/components/insight-card';
+import { VectorSearch } from '@/components/vector-search';
 import {
   Activity,
   Clock,
@@ -66,6 +67,7 @@ export function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [hasData, setHasData] = useState(false);
+  const [hasVectorData, setHasVectorData] = useState(false);
 
   const fetchMetrics = async () => {
     setLoading(true);
@@ -127,9 +129,36 @@ export function Dashboard() {
     }
   };
 
+  const seedVectorData = async () => {
+    try {
+      const response = await fetch('/api/seed-vectors', { method: 'POST' });
+      const data = await response.json();
+
+      if (data.success || data.skipped) {
+        setHasVectorData(true);
+      }
+    } catch (error) {
+      console.error('Error seeding vector data:', error);
+    }
+  };
+
+  const checkVectorData = async () => {
+    try {
+      const response = await fetch('/api/vector-search?q=test&limit=1');
+      if (response.ok) {
+        const data = await response.json();
+        setHasVectorData(data.resultsCount >= 0);
+      }
+    } catch (error) {
+      // Vector data not available yet
+      setHasVectorData(false);
+    }
+  };
+
   useEffect(() => {
     fetchMetrics();
     fetchInsights();
+    checkVectorData();
 
     // Auto-refresh every 30 seconds
     const interval = setInterval(() => {
@@ -331,6 +360,11 @@ export function Dashboard() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Vector Search Section */}
+            <div className="mt-12">
+              <VectorSearch onSeedData={seedVectorData} hasData={hasVectorData} />
+            </div>
           </>
         )}
       </div>
