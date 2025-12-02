@@ -272,7 +272,14 @@ export function Dashboard() {
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                   {insights.map((insight) => (
-                    <InsightCard key={insight.id} {...insight} />
+                    <InsightCard
+                      key={insight.id}
+                      insightType={insight.insight_type}
+                      title={insight.title}
+                      description={insight.description}
+                      severity={insight.severity}
+                      recommendation={insight.recommendation}
+                    />
                   ))}
                 </div>
               </div>
